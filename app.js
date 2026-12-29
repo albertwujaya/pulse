@@ -1,4 +1,4 @@
-import { countByStretch, parseMatches, pulsePath, seasonOf, standings } from './pulse.js';
+import { countByStretch, parseMatches, pulsePath, seasonOf, standings } from './pulse.js?v=2';
 
 // shortcut: this ESPN feed is public but undocumented, move to a keyed API if it changes or closes.
 const FEED = 'https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard';
