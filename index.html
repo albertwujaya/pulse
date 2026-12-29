@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pulse: when Premier League goals go in</title>
+<meta name="description" content="Every Premier League goal this season by the minute it was scored, updated while matches are being played.">
+<meta name="theme-color" content="#1E2952">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='2' y='2' width='12' height='12' rx='3' fill='%23FFBA00'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header class="wrap">
+  <span class="brand">Pulse</span>
+  <label>Club <select id="club"><option value="">All clubs</option></select></label>
+</header>
+<main class="wrap">
+  <section class="panel">
+    <div class="top">
+      <div>
+        <h1 id="title">Premier League goals</h1>
+        <p class="figure" id="total">–</p>
+      </div>
+      <p id="status" role="status">Loading scores</p>
+    </div>
+    <p id="finding"></p>
+    <div class="plot">
+      <div id="grid" aria-hidden="true"></div>
+      <div id="bars" role="group" aria-label="Goals in each five minutes of play"></div>
+    </div>
+    <div class="axis" aria-hidden="true"><span>Kick-off</span><span>Half-time</span><span>Full-time</span></div>
+    <details>
+      <summary>Show as a table</summary>
+      <table>
+        <thead><tr><th>Minutes</th><th>In stoppage time</th><th>Goals</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </details>
+  </section>
+  <section>
+    <h2>Latest matches</h2>
+    <p>Each line runs from kick-off to full-time. Home goals spike up, away goals spike down.</p>
+    <ul id="matches"></ul>
+  </section>
+</main>
+<footer class="wrap">Scores from ESPN. Not affiliated with the Premier League or ESPN.</footer>
+</body>
+</html>
