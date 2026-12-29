@@ -1,4 +1,4 @@
-import { countByStretch, parseMatches, pulsePath, seasonOf } from './pulse.js';
+import { countByStretch, parseMatches, pulsePath, seasonOf, standings } from './pulse.js';
 
 // shortcut: this ESPN feed is public but undocumented, move to a keyed API if it changes or closes.
 const FEED = 'https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard';
@@ -72,6 +72,8 @@ function render() {
   $('status').textContent = statusText(shown);
   renderStretches(countByStretch(goals), goals.length, played.length);
 
+  $('standings').replaceChildren(...standings(matches.values()).map((row, i) => clubRow(row, i + 1, row.id === club)));
+
   const latest = played.toReversed().sort((a, b) => b.live - a.live).slice(0, 10);
   $('matches').replaceChildren(...latest.map(matchRow));
 }
@@ -108,6 +110,16 @@ function renderStretches(stretches, total, played) {
   });
   $('rows').replaceChildren(...stretches.map(({ label, goals, stoppage }) =>
     el('tr', '', el('td', '', label), el('td', '', String(stoppage)), el('td', '', String(goals)))));
+}
+
+function clubRow(row, position, chosen) {
+  const { name, live, played, won, drawn, lost, scored, conceded, points } = row;
+  const difference = scored - conceded;
+  const club = el('th', '', name, ...(live ? [' ', el('small', '', 'Live')] : []));
+  club.scope = 'row';
+  const cells = [won, drawn, lost, scored, conceded].map(n => el('td', 'wide', String(n)));
+  return el('tr', chosen ? 'chosen' : '', el('td', '', String(position)), club, el('td', '', String(played)), ...cells,
+    el('td', '', difference > 0 ? `+${difference}` : String(difference).replace('-', '−')), el('td', '', el('strong', '', String(points))));
 }
 
 function matchRow(match) {

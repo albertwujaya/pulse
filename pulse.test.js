@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { countByStretch, parseMatches, pulsePath, seasonOf } from './pulse.js';
+import { countByStretch, parseMatches, pulsePath, seasonOf, standings } from './pulse.js';
 
 const goal = (displayValue, team, extra) => ({ scoringPlay: true, clock: { displayValue }, team: { id: team }, ...extra });
 const event = (year, details) => ({
@@ -32,6 +32,20 @@ test('stretch edges and stoppage time', () => {
   assert.equal(stretches[8].stoppage, 1);
   assert.equal(stretches[17].stoppage, 1);
   assert.equal(stretches[17].label, '86–90+');
+});
+
+test('table counts live matches and sorts by points, goal difference, goals scored', () => {
+  const match = (home, away, h, a, extra) => ({ started: true, live: false, home: { id: home, name: home, score: h }, away: { id: away, name: away, score: a }, ...extra });
+  const table = standings([
+    match('A', 'B', '1', '0'),
+    match('C', 'D', '10', '2', { live: true }),
+    match('E', 'F', '3', '2'),
+    match('B', 'F', '0', '0', { started: false }),
+  ]);
+  assert.deepEqual(table.map(c => c.id), ['C', 'E', 'A', 'F', 'B', 'D']);
+  assert.deepEqual(table.map(c => c.points), [3, 3, 3, 0, 0, 0]);
+  assert.deepEqual(table.filter(c => c.live).map(c => c.id), ['C', 'D']);
+  assert.equal(table.find(c => c.id === 'B').played, 1);
 });
 
 test('home goals go up, away goals go down, in time order', () => {
